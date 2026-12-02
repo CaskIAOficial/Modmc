@@ -66,7 +66,6 @@ public final class HudMarcas {
             MatrixStack pila = ctx.getMatrices();
             pila.push();
             pila.translate(x, Y_CENTRO_FLECHA - 4, 0);
-            pila.scale(ESCALA_TEXTO, ESCALA_TEXTO, 1f);
             dibujarTextoCentrado(ctx, tr, "+", 0, 0, Colores.BLANCO);
             pila.pop();
         }
