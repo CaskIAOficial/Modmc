@@ -18,8 +18,8 @@ public final class HudMarcas {
     public static final Identifier FLECHA = Identifier.of(ObjetosTirados.MOD_ID, "textures/gui/flecha.png");
 
     private static final int MAX_FLECHAS = 3;
-    private static final int ESPACIO = 20;
-    private static final float ESCALA_FLECHA = 0.5f;
+    private static final int ESPACIO = 12;
+    private static final float ESCALA_FLECHA = 0.25f;
     private static final float ESCALA_TEXTO = 0.75f;
     private static final int Y_CENTRO_FLECHA = 10;
     private static final int Y_METROS = 18;
