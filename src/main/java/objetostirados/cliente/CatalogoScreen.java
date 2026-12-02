@@ -34,16 +34,16 @@ public final class CatalogoScreen extends Screen {
     @Override
     protected void init() {
         int cx = width / 2;
-        busqueda = new TextFieldWidget(textRenderer, cx - 120, 34, 240, 20, Text.literal("Buscar objeto"));
+        busqueda = new TextFieldWidget(textRenderer, cx - 120, 34, 190, 20, Text.literal("Buscar objeto"));
         busqueda.setMaxLength(100);
         busqueda.setText(filtro);
-        busqueda.setChangedListener(s -> {
-            filtro = s;
+        addDrawableChild(busqueda);
+        addDrawableChild(ButtonWidget.builder(Text.literal("Buscar"), b -> {
+            filtro = busqueda.getText();
             pagina = 0;
             actualizarResultados();
             clearAndInit();
-        });
-        addDrawableChild(busqueda);
+        }).dimensions(cx + 72, 34, 48, 20).build());
         actualizarResultados();
 
         int inicio = pagina * POR_PAGINA;
@@ -89,9 +89,7 @@ public final class CatalogoScreen extends Screen {
             String idTexto = id.toString();
             String nombre = item.getName().getString();
             if (q.isEmpty() || idTexto.toLowerCase(Locale.ROOT).contains(q)
-                    || nombre.toLowerCase(Locale.ROOT).contains(q)) {
-                ids.add(idTexto);
-            }
+                    || nombre.toLowerCase(Locale.ROOT).contains(q)) ids.add(idTexto);
         }
         ids.sort(Comparator.comparing((String id) -> nombreDe(id).toLowerCase(Locale.ROOT))
                 .thenComparing(String::compareTo));
