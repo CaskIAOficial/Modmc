@@ -18,11 +18,11 @@ public final class HudMarcas {
     public static final Identifier FLECHA = Identifier.of(ObjetosTirados.MOD_ID, "textures/gui/flecha.png");
 
     private static final int MAX_FLECHAS = 3;
-    private static final int ESPACIO = 40;
-    private static final float ESCALA_FLECHA = 1.5f;
-    private static final int Y_CENTRO_FLECHA = 14;
-    private static final int Y_METROS = 28;
-    private static final int Y_TIEMPO = 38;
+    private static final int ESPACIO = 30;
+    private static final float ESCALA_FLECHA = 1.0f;
+    private static final int Y_CENTRO_FLECHA = 20;
+    private static final int Y_METROS = 31;
+    private static final int Y_TIEMPO = 40;
 
     private HudMarcas() {
     }
@@ -54,25 +54,24 @@ public final class HudMarcas {
 
             if (!m.infinito()) {
                 int colorTiempo = Colores.tiempo(m);
-                if (colorTiempo != 0) { // 0 = fase oculta del parpadeo
+                if (colorTiempo != 0) {
                     dibujarTextoCentrado(ctx, tr, Formato.tiempo(m.restoTicks()), x, Y_TIEMPO, colorTiempo);
                 }
             }
         }
 
         if (hayMas) {
-            // Solo un «+»: sin metros, sin tiempo, sin nada más
             float x = centro + ((ranuras - 1) - (ranuras - 1) / 2f) * ESPACIO;
             MatrixStack pila = ctx.getMatrices();
             pila.push();
             pila.translate(x, Y_CENTRO_FLECHA - 8, 0);
-            pila.scale(2f, 2f, 1f);
+            pila.scale(1.25f, 1.25f, 1f);
             dibujarTextoCentrado(ctx, tr, "+", 0, 0, Colores.BLANCO);
             pila.pop();
         }
     }
 
-    /** Flecha de 16x16 (apunta hacia arriba, sin borde), girada y teñida con el color de llegada. */
+    /** Flecha de 16x16, girada y teñida con el color de llegada. */
     public static void dibujarFlecha(DrawContext ctx, float cx, float cy, float escala, float anguloGrados, int rgb) {
         MatrixStack pila = ctx.getMatrices();
         pila.push();
