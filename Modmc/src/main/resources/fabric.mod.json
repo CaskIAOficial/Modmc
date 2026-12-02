@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "objetostirados",
+  "version": "${version}",
+  "name": "Alerta de objetos tirados",
+  "description": "Marca los objetos que tiras, se te caen o sueltan los bloques y mobs, y te ayuda a encontrarlos: flechas en pantalla, haces de luz, brillo a través de los bloques y lista con la tecla F6.",
+  "authors": ["Modmc"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["objetostirados.ObjetosTirados"],
+    "client": ["objetostirados.cliente.ObjetosTiradosCliente"]
+  },
+  "mixins": ["objetostirados.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
